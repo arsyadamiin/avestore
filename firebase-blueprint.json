@@ -1,0 +1,640 @@
+{
+  "entities": {
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Public AVE STORE payment channel status (Ready or Maintenance), payment account details, and optional manual QRIS image.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": ["qris", "bank", "ewallet"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready", "maintenance"]
+        },
+        "accountNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "accountHolder": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "maintenanceNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "qrImageUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "feePercent": {
+          "type": "number"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "status",
+        "accountNumber",
+        "accountHolder",
+        "maintenanceNote",
+        "feePercent",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Storefront digital service or product item managed manually by Admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "price": {
+          "type": "number"
+        },
+        "deliveryEstimate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "price",
+        "deliveryEstimate",
+        "summary",
+        "available",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "AdminVaultItem": {
+      "title": "AdminVaultItem",
+      "description": "Private admin-only storage to save anything (notes, supplier links, promo scripts, backup QRIS/media, operational records).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["catatan", "stok_akun", "asset_media", "link_penting", "lainnya"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "content",
+        "attachmentUrl",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Zero-PII website channel & pathway activity record visible only to Admin for end-to-end monitoring.",
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": ["order", "payment", "tracker", "testimonial", "feedback", "catalog", "vault", "email"]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "actor": {
+          "type": "string",
+          "enum": ["visitor", "customer", "admin", "system"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["channel", "action", "detail", "actor", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with PII isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "invoiceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^AVE-[A-Z0-9]{6,12}$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "customerContact": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "paymentMethodId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "invoiceCode",
+        "customerName",
+        "customerEmail",
+        "customerContact",
+        "productId",
+        "productName",
+        "quantity",
+        "amount",
+        "paymentMethodId",
+        "paymentMethodName",
+        "notes",
+        "status",
+        "adminNote",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Zero-PII split projection allowing customers to check order status by exact invoice code.",
+      "type": "object",
+      "properties": {
+        "invoiceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^AVE-[A-Z0-9]{6,12}$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "invoiceCode",
+        "productName",
+        "paymentMethodName",
+        "amount",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Public customer testimonial (zero PII) with optional invoice verification and admin moderation.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "rating": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "verifiedInvoice": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "productName",
+        "rating",
+        "message",
+        "verifiedInvoice",
+        "isVerified",
+        "status",
+        "adminReply",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Customer feedback, bug report, or product request with PII restricted to admin and author.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["saran", "kritik", "pembayaran", "request_produk"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "customerEmail",
+        "category",
+        "message",
+        "status",
+        "adminReply",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmailLog": {
+      "title": "EmailLog",
+      "description": "Admin-only audit log of automated email notifications sent by AVE STORE.",
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": ["order_created", "order_status", "testimonial_new", "feedback_new", "test_email"]
+        },
+        "recipient": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "deliveryMode": {
+          "type": "string",
+          "enum": ["smtp", "sandbox"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "queued", "failed"]
+        },
+        "previewText": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventType",
+        "recipient",
+        "subject",
+        "deliveryMode",
+        "status",
+        "previewText",
+        "createdAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront public notice and admin automated email notification preferences.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "primaryDomain": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^(|[0-9]{9,18})$"
+        },
+        "adminNotifyEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "autoNotifyOrder": {
+          "type": "boolean"
+        },
+        "autoNotifyStatus": {
+          "type": "boolean"
+        },
+        "autoNotifyTestimonial": {
+          "type": "boolean"
+        },
+        "autoNotifyFeedback": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeName",
+        "primaryDomain",
+        "announcement",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted server-managed admin allowlist documents keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role documents for AVE STORE RBAC."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Live payment methods showing Ready or Maintenance status and optional QRIS photo."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront catalog products and digital services managed by Admin."
+    },
+    "/adminVault/{itemId}": {
+      "schema": { "$ref": "#/entities/AdminVaultItem" },
+      "description": "Private Admin Vault to store notes, links, stock snippets, and media assets."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin-only live activity stream monitoring all website pathways."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII, isolated to order owner and store admin."
+    },
+    "/orderTracking/{invoiceCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Zero-PII split collection for exact invoice code status lookup."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Customer testimonials (approved public, pending/rejected admin or author only)."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Customer feedback submissions isolated to admin and author."
+    },
+    "/emailLogs/{logId}": {
+      "schema": { "$ref": "#/entities/EmailLog" },
+      "description": "Admin-only audit log of automated email notifications."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store settings separated into public config and admin notification config."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "AVE STORE",
+  "description": "Platform resmi AVE STORE (avestore.lol / avestore.com) untuk status payment otomatis Ready & Maintenance, pemesanan digital, cek status pesanan, testimoni terverifikasi, feedback pelanggan, notifikasi email otomatis, dan Dashboard Admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
